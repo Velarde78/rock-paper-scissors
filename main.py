@@ -48,8 +48,8 @@ def game_play():
 
         #conditional statements that will determine the winner
         if human_select == computer_select:
-            player_points += 1
-            computer_points += 1
+            player_points += 0
+            computer_points += 0
         elif human_select == hand_choices[0] and computer_select == hand_choices[2]:
             player_points += 1
         elif human_select == hand_choices[1] and computer_select == hand_choices[0]:
@@ -69,10 +69,12 @@ def game_play():
         print("You lose!")
     #conditional staments taht will decide if run game again or not based on players choice    
     play_again = input("Do you want to play again? (yes/no) ").lower()
-    if play_again == "yes":
+    if play_again == "yes" or play_again == "y":
         game_play()
-    else:
+    elif play_again == "no" or play_again == "n":
         print("Goodbye!")
+    else:
+        print("Invalid input. Goodbye!")
         
 
 game_play()
